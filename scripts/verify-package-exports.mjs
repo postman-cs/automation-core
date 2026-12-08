@@ -17,8 +17,11 @@ const resolverRuntimeExports = [
 ];
 const httpRuntimeExports = [
   'AccessTokenGatewayClient',
+  'applyEmulatorEndpointOverrides',
   'computeBoundedRetryDelayMs',
   'DEFAULT_POSTMAN_BIFROST_BASE_URL',
+  'EMULATOR_PROFILE_ENV',
+  'EMULATOR_PROFILE_NAME',
   'extractHttpStatus',
   'fullJitterDelayMs',
   'HttpError',
@@ -27,9 +30,14 @@ const httpRuntimeExports = [
   'isRetryableHttpStatus',
   'isTransientHttpStatus',
   'normalizeSecretValues',
+  'parsePostmanRegion',
+  'parsePostmanStack',
   'parseRetryAfterMs',
+  'POSTMAN_ENDPOINTS',
   'redactSecrets',
   'REDACTED',
+  'resolvePostmanCliInstallUrl',
+  'resolvePostmanEndpoints',
   'retry',
   'SAFE_READ_RETRY',
   'sanitizeHeaders',
@@ -40,6 +48,8 @@ const httpRuntimeExports = [
 const httpTypeExports = [
   'AccessTokenGatewayClientOptions',
   'BoundedRetryDelayOptions',
+  'EmulatorOverrideOptions',
+  'EndpointEnvironment',
   'GatewayAppVersionProvider',
   'GatewayDirectRequest',
   'GatewayFallbackMode',
@@ -54,9 +64,14 @@ const httpTypeExports = [
   'HttpErrorInit',
   'HttpErrorResponseInit',
   'JitterRounding',
+  'PostmanEndpoints',
+  'PostmanObservabilityEnv',
+  'PostmanRegion',
+  'PostmanStack',
   'RetryContext',
   'RetryDecisionContext',
-  'RetryOptions'
+  'RetryOptions',
+  'StringKeys'
 ];
 const cassetteRuntimeExports = [
   'cassetteRequest',
@@ -155,6 +170,8 @@ const packedFiles = new Set(pack.files.map(({ path }) => path));
 for (const path of [
   'dist/secrets-resolver.js',
   'dist/secrets-resolver.d.ts',
+  'dist/http/endpoints.js',
+  'dist/http/endpoints.d.ts',
   'dist/http/http-error.js',
   'dist/http/http-error.d.ts',
   'dist/http/retry.js',
