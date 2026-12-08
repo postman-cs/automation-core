@@ -1,3 +1,4 @@
+import { POSTMAN_ENDPOINTS } from './endpoints.js';
 import { HttpError, redactSecrets } from './http-error.js';
 import {
   fullJitterDelayMs,
@@ -5,8 +6,7 @@ import {
   parseRetryAfterMs
 } from './retry.js';
 
-export const DEFAULT_POSTMAN_BIFROST_BASE_URL =
-  'https://bifrost-premium-https-v4.gw.postman.com';
+export const DEFAULT_POSTMAN_BIFROST_BASE_URL = POSTMAN_ENDPOINTS.prod.us.bifrostBaseUrl;
 
 export type GatewayMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
 export type GatewayRetryMode = 'safe' | 'rate-limit' | 'none';

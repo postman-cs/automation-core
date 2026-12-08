@@ -1,16 +1,17 @@
 # @postman-cs/automation-core
 
 Shared runtime foundations for the Postman Enterprise Automation Suite. The
-package owns the suite's HTTP error taxonomy, retry policy, access-token gateway
-client, structured logging, CI/repo context detection, secrets-resolver helpers,
-and fire-and-forget telemetry. Each action depends on this package and esbuild
-inlines it into the action's self-contained `dist/`.
+package owns the suite's Postman `(stack, region)` endpoint profiles and
+loopback-enforcing emulator overrides, HTTP error taxonomy, retry policy,
+access-token gateway client, structured logging, CI/repo context detection,
+secrets-resolver helpers, and fire-and-forget telemetry. Each action depends on
+this package and esbuild inlines it into the action's self-contained `dist/`.
 
 ## Export surfaces
 
 | Module | Surface |
 | --- | --- |
-| `@postman-cs/automation-core` | HTTP errors, retry helpers/predicates, gateway client, logging, context, secrets resolver, telemetry |
+| `@postman-cs/automation-core` | Postman endpoint profiles & emulator overrides, HTTP errors, retry helpers/predicates, gateway client, logging, context, secrets resolver, telemetry |
 | `@postman-cs/automation-core/cassette` | dev/test-only fail-closed record/replay transport with query/body matching and response-header replay |
 | `@postman-cs/automation-core/route-manifest` | fail-closed static route extraction and manifest validation shared by the suite (`extractRoutesFromSource`, `validateRouteManifest`, `normalizePath`, `stripComments`) |
 
@@ -55,16 +56,27 @@ telemetry.emitCompletion('success');
 `action_version` uses the explicit `actionVersion` option when supplied. Otherwise it resolves from `GITHUB_ACTION_REF`, then the bundled `__ACTION_VERSION__` define, then `'unknown'`. Opt out with `POSTMAN_ACTIONS_TELEMETRY=off` (also `0`/`false`/`no`) or a non-empty `DO_NOT_TRACK` value other than `0`/`false`; values are trimmed and case-insensitive.
 Corporate proxies are honored via `HTTPS_PROXY`/`HTTP_PROXY`/`NO_PROXY`.
 
-### HTTP foundations
+### HTTP foundations & endpoint profiles
 
 ```ts
 import {
   AccessTokenGatewayClient,
+  POSTMAN_ENDPOINTS,
+  applyEmulatorEndpointOverrides,
   HttpError,
   isRetryableGatewayFailure,
+  parsePostmanRegion,
+  parsePostmanStack,
+  resolvePostmanEndpoints,
   retry
 } from '@postman-cs/automation-core';
 ```
+
+`resolvePostmanEndpoints(stack, region)` returns canonical Postman hosts for
+`prod`/`us`, `prod`/`eu`, and `beta`/`us`, failing closed on unsupported values
+and `beta`+`eu`. `applyEmulatorEndpointOverrides` enforces the armed
+`POSTMAN_TEST_EMULATOR_PROFILE=emulator` contract and restricts every override
+URL to loopback hosts (`localhost`, `127.0.0.0/8`, `::1`).
 
 Safe reads use the shared superset predicate: statusless transport failures,
 HTTP `408`, `429`, every `5xx`, and the gateway timeout/downstream markers

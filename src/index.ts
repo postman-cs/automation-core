@@ -90,6 +90,26 @@ export type {
 } from './http/retry.js';
 
 export {
+  EMULATOR_PROFILE_ENV,
+  EMULATOR_PROFILE_NAME,
+  POSTMAN_ENDPOINTS,
+  applyEmulatorEndpointOverrides,
+  parsePostmanRegion,
+  parsePostmanStack,
+  resolvePostmanCliInstallUrl,
+  resolvePostmanEndpoints
+} from './http/endpoints.js';
+export type {
+  EmulatorOverrideOptions,
+  EndpointEnvironment,
+  PostmanEndpoints,
+  PostmanObservabilityEnv,
+  PostmanRegion,
+  PostmanStack,
+  StringKeys
+} from './http/endpoints.js';
+
+export {
   AccessTokenGatewayClient,
   DEFAULT_POSTMAN_BIFROST_BASE_URL
 } from './http/gateway-client.js';
